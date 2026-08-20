@@ -12,7 +12,35 @@ menu bar says *Charging* while the battery goes down.
 brew install --cask bluehawana/tap/smartcharging
 ```
 
-The app is signed and notarised by Apple, so it opens without a Gatekeeper
-warning.
+### About the trust prompt
 
-Source: [mac-smartcharging-monitor](https://github.com/bluehawana/mac-smartcharging-monitor)
+Recent Homebrew asks you to trust any third-party tap before installing from
+it. You will see a message about `brew trust` the first time. That is Homebrew
+being careful about code from outside the official repositories, not a warning
+about this cask specifically.
+
+To trust this tap once:
+
+```bash
+brew trust bluehawana/tap
+```
+
+Everything here is open source — the [cask](Casks/smartcharging.rb) is a dozen
+lines, and it downloads a disk image built and notarised by Apple from
+[this repository](https://github.com/bluehawana/mac-smartcharging-monitor).
+Read both before trusting either.
+
+### Prefer not to use a tap?
+
+Download the notarised `.dmg` directly from
+[Releases](https://github.com/bluehawana/mac-smartcharging-monitor/releases)
+and drag it to Applications. It opens without a Gatekeeper warning.
+
+## Verifying what you installed
+
+```bash
+codesign -dv --verbose=2 /Applications/SmartCharging.app
+spctl -a -vv /Applications/SmartCharging.app
+```
+
+You should see `source=Notarized Developer ID` and team `B5627M73YT`.
