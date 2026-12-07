@@ -1,6 +1,10 @@
 # bluehawana/tap
 
-Homebrew tap for my Mac apps.
+Homebrew tap for my Mac apps. It currently provides one cask:
+
+| Cask | Version | Requires |
+|------|---------|----------|
+| [`smartcharging`](Casks/smartcharging.rb) | 1.0.0 | macOS 14 Sonoma or later |
 
 ## Smart Charging
 
@@ -25,8 +29,8 @@ To trust this tap once:
 brew trust bluehawana/tap
 ```
 
-Everything here is open source — the [cask](Casks/smartcharging.rb) is a dozen
-lines, and it downloads a disk image built and notarised by Apple from
+Everything here is open source — the [cask](Casks/smartcharging.rb) is under twenty
+lines, and it downloads a Developer ID-signed disk image, notarised by Apple, from the releases of
 [this repository](https://github.com/bluehawana/mac-smartcharging-monitor).
 Read both before trusting either.
 
